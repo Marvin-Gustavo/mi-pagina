@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>L-GANT • Tienda Elegante</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root{
+      --bg: #0d0d0f;
+      --panel: #151517;
+      --card: #1b1c20;
+      --text: #f3f3f3;
+      --muted: #9aa6b2;
+      --gold: #d4af37;
+      --gold-2: #b7950b;
+      --accent: #e6c76c;
+    }
+    *{box-sizing:border-box}
+    body{margin:0; font-family:'Segoe UI', Tahoma, sans-serif; background:var(--bg); color:var(--text)}
+    a{text-decoration:none; color:inherit}
+
+    /* Header */
+    header{
+      position:sticky; top:0; z-index:1000;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 24px; background:var(--panel); border-bottom:1px solid #222
+    }
+    .brand{font-weight:800; letter-spacing:.8px; color:var(--gold); font-size:24px}
+    nav{display:flex; gap:18px}
+    nav a{padding:8px 12px; border-radius:8px; transition:background .3s,color .3s}
+    nav a:hover{background:#1f2025; color:var(--gold)}
+
+    /* Hero carousel */
+    .carousel{position:relative; width:100%; height:420px; overflow:hidden; border-bottom:1px solid #222}
+    .carousel img{position:absolute; inset:0; width:100%; height:420px; object-fit:cover; opacity:0; transition:opacity .8s}
+    .carousel img.active{opacity:1}
+    .carousel .title{
+      position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+      background:rgba(0,0,0,.45); border:1px solid #333; padding:12px 20px; border-radius:12px;
+      color:var(--gold); font-weight:900; font-size:28px; letter-spacing:1px
+    }
+
+    /* Layout */
+    .container{width:92%; max-width:1200px; margin:26px auto}
+    section{margin:26px 0}
+    section h2{margin:0 0 12px; color:var(--accent); font-size:26px}
+    section p.lead{color:var(--muted); margin:6px 0 16px}
+
+    /* Product grid */
+    .grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px}
+    @media (max-width:1100px){ .grid{grid-template-columns:repeat(3,1fr)} }
+    @media (max-width:780px){ .grid{grid-template-columns:repeat(2,1fr)} }
+    @media (max-width:520px){ .grid{grid-template-columns:1fr} }
+
+    /* Card */
+    .card{
+      background:var(--card); border:1px solid #25262b; border-radius:14px; overflow:hidden;
+      box-shadow:0 8px 18px rgba(0,0,0,.25); transition:transform .25s, box-shadow .25s
+    }
+    .card:hover{transform:translateY(-4px); box-shadow:0 12px 24px rgba(0,0,0,.35)}
+    .card .img-wrap{width:100%; height:280px; background:#0f0f12}
+    .card img{width:100%; height:100%; object-fit:cover}
+    .card .info{padding:12px}
+    .card .title{font-weight:700; font-size:16px; margin-bottom:6px}
+    .card .meta{color:var(--muted); font-size:13px; margin-bottom:10px}
+    .card .controls{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+    .qty{width:80px; padding:8px; border-radius:10px; border:1px solid #2c2d33; background:#121215; color:var(--text)}
+    .btn{padding:10px 12px; border-radius:10px; border:1px solid #2c2d33; cursor:pointer; font-weight:700}
+    .buy{background:var(--gold); color:#000}
+    .buy:hover{background:var(--gold-2)}
+    .save{background:#24262e; color:var(--text)}
+    .save:hover{background:#2b2d36}
+    .price{margin-left:auto; font-weight:800; color:var(--gold)}
+
+    /* Footer */
+    footer{
+      margin-top:34px; padding:20px; text-align:center;
+      color:var(--muted); background:var(--panel); border-top:1px solid #222
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="brand">L-GANT</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#mujer">Mujer</a>
+      <a href="#hombre">Hombre</a>
+    </nav>
+  </header>
+
+  <!-- Carrusel -->
+  <div class="carousel" id="carousel">
+    <img src="https://images.pexels.com/photos/1536619/pexels-photo-1536619.jpeg" class="active" alt="Slide 1" />
+    <img src="https://images.pexels.com/photos/842811/pexels-photo-842811.jpeg" alt="Slide 2" />
+    <img src="https://images.pexels.com/photos/794064/pexels-photo-794064.jpeg" alt="Slide 3" />
+    <img src="https://images.pexels.com/photos/845434/pexels-photo-845434.jpeg" alt="Slide 4" />
+    <div class="title">L-GANT • Moda Elegante</div>
+  </div>
+
+  <div class="container">
+    <!-- Home -->
+    <section id="home">
+      <h2>Bienvenido a L-GANT</h2>
+      <p class="lead">Elegancia sin esfuerzo. Descubre nuestra colección de temporada en ropa y calzado para mujer y hombre, con acabados premium y diseño atemporal.</p>
+    </section>
+
+    <!-- Mujer: Ropa -->
+    <section id="mujer">
+      <h2>Mujer • Ropa</h2>
+      <p class="lead">Vestidos y conjuntos pensados para destacar en cada ocasión.</p>
+      <div class="grid" id="gridMujerRopa"></div>
+    </section>
+
+    <!-- Mujer: Calzado -->
+    <section>
+      <h2>Mujer • Calzado</h2>
+      <p class="lead">Calzado elegante y cómodo para completar tu look.</p>
+      <div class="grid" id="gridMujerCalzado"></div>
+    </section>
+
+    <!-- Hombre: Ropa -->
+    <section id="hombre">
+      <h2>Hombre • Ropa</h2>
+      <p class="lead">Trajes, conjuntos y piezas esenciales con estilo impecable.</p>
+      <div class="grid" id="gridHombreRopa"></div>
+    </section>
+
+    <!-- Hombre: Calzado -->
+    <section>
+      <h2>Hombre • Calzado</h2>
+      <p class="lead">Desde zapatos de gala hasta zapatillas deportivas, siempre con presencia.</p>
+      <div class="grid" id="gridHombreCalzado"></div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    © 2025 L-GANT • Tienda elegante online • Sucre, Bolivia
+  </footer>
+
+  <script>
+    // Carrusel 2s
+    const slides = document.querySelectorAll('#carousel img');
+    let idx = 0;
+    setInterval(() => {
+      slides[idx].classList.remove('active');
+      idx = (idx + 1) % slides.length;
+      slides[idx].classList.add('active');
+    }, 2000);
+
+    // Datos de productos
+    const mujerRopa = [
+      { t:'Vestido Primavera', img:'https://images.pexels.com/photos/794064/pexels-photo-794064.jpeg', price:'Bs 320' },
+      { t:'Vestido Simple', img:'https://images.pexels.com/photos/1055691/pexels-photo-1055691.jpeg', price:'Bs 280' },
+      { t:'Vestido con Saco', img:'https://images.pexels.com/photos/2043590/pexels-photo-2043590.jpeg', price:'Bs 420' },
+      { t:'Traje Casual 2 Piezas', img:'https://images.pexels.com/photos/4937449/pexels-photo-4937449.jpeg', price:'Bs 390' },
+      { t:'Casual 2 Piezas', img:'https://images.pexels.com/photos/2498745/pexels-photo-2498745.jpeg', price:'Bs 360' },
+    ];
+    const mujerCalzado = [
+      { t:'Tacos Casuales', img:'https://images.pexels.com/photos/14891609/pexels-photo-14891609.jpeg', price:'Bs 260' },
+      { t:'Tacos de Gala', img:'https://images.pexels.com/photos/22500809/pexels-photo-22500809.jpeg', price:'Bs 340' },
+      { t:'Botas Invierno', img:'https://images.pexels.com/photos/27256460/pexels-photo-27256460.jpeg', price:'Bs 420' },
+      { t:'Tenis Deportivos', img:'https://images.pexels.com/photos/29699304/pexels-photo-29699304.jpeg', price:'Bs 290' },
+      { t:'Sandalias Verano', img:'https://images.pexels.com/photos/17740564/pexels-photo-17740564.jpeg', price:'Bs 210' },
+    ];
+    const hombreRopa = [
+      { t:'Traje de Gala', img:'https://images.pexels.com/photos/1043474/pexels-photo-1043474.jpeg', price:'Bs 680' },
+      { t:'Traje Formal', img:'https://images.pexels.com/photos/34923321/pexels-photo-34923321.jpeg', price:'Bs 640' },
+      { t:'Canguro', img:'https://images.pexels.com/photos/1183266/pexels-photo-1183266.jpeg', price:'Bs 220' },
+      { t:'Parca con Sombrero', img:'https://images.pexels.com/photos/157675/fashion-men-s-individuality-black-and-white-157675.jpeg', price:'Bs 350' },
+      { t:'Conjunto Casual', img:'https://images.pexels.com/photos/34897553/pexels-photo-34897553.jpeg', price:'Bs 330' },
+      { t:'Conjunto Veraniego', img:'https://images.pexels.com/photos/34941593/pexels-photo-34941593.jpeg', price:'Bs 300' },
+      { t:'Casual 2 Piezas', img:'https://images.pexels.com/photos/878358/pexels-photo-878358.jpeg', price:'Bs 310' },
+      { t:'Chaqueta de cuero + Pantalón', img:'https://images.pexels.com/photos/3317133/pexels-photo-3317133.jpeg', price:'Bs 520' },
+    ];
+    const hombreCalzado = [
+      { t:'Zapatos Elegantes', img:'https://images.pexels.com/photos/6765524/pexels-photo-6765524.jpeg', price:'Bs 480' },
+      { t:'Botas', img:'https://images.pexels.com/photos/8159479/pexels-photo-8159479.jpeg', price:'Bs 420' },
+      { t:'Zapatillas Deportivas', img:'https://images.pexels.com/photos/27577334/pexels-photo-27577334.jpeg', price:'Bs 360' },
+      { t:'Mocasines', img:'https://images.pexels.com/photos/10717874/pexels-photo-10717874.jpeg', price:'Bs 390' },
+      { t:'Air Jordan', img:'https://images.pexels.com/photos/2225727/pexels-photo-2225727.jpeg', price:'Bs 780' },
+    ];
+
+    // Render helper
+    function cardHTML(p){
+      return `
+        <div class="card">
+          <div class="img-wrap">
+            <img src="${p.img}" alt="${p.t}" />
+          </div>
+          <div class="info">
+            <div class="title">${p.t}</div>
+            <div class="meta">Colección L-GANT • Línea premium</div>
+            <div class="controls">
+              <input class="qty" type="number" min="1" value="1" />
+              <button class="btn buy" onclick="comprar(this, '${p.t}', '${p.img}', '${p.price}')">Comprar</button>
+              <button class="btn save" onclick="guardar(this, '${p.t}', '${p.img}', '${p.price}')">Guardar</button>
+              <div class="price">${p.price}</div>
+            </div>
+          </div>
+        </div>`;
+    }
+    function renderArray(arr, containerId){
+      const cont = document.getElementById(containerId);
+      cont.innerHTML = arr.map(cardHTML).join('');
+    }
+
+    // Cart & wishlist (LocalStorage)
+    function comprar(btn, title, img, price){
+      const qty = parseInt(btn.parentElement.querySelector('.qty').value, 10) || 1;
+      const cart = JSON.parse(localStorage.getItem('lgant_cart') || '[]');
+      cart.push({ title, img, price, qty, at: Date.now() });
+      localStorage.setItem('lgant_cart', JSON.stringify(cart));
+      btn.textContent = 'Añadido ✓';
+      setTimeout(()=>btn.textContent='Comprar', 1200);
+    }
+    function guardar(btn, title, img, price){
+      const qty = parseInt(btn.parentElement.querySelector('.qty').value, 10) || 1;
+      const wish = JSON.parse(localStorage.getItem('lgant_wishlist') || '[]');
+      wish.push({ title, img, price, qty, at: Date.now() });
+      localStorage.setItem('lgant_wishlist', JSON.stringify(wish));
+      btn.textContent = 'Guardado ✓';
+      setTimeout(()=>btn.textContent='Guardar', 1200);
+    }
+
+    // Render inicial
+    renderArray(mujerRopa, 'gridMujerRopa');
+    renderArray(mujerCalzado, 'gridMujerCalzado');
+    renderArray(hombreRopa, 'gridHombreRopa');
+    renderArray(hombreCalzado, 'gridHombreCalzado');
+  </script>
+</body>
+</html>
